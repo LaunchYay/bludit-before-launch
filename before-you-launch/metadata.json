@@ -1,0 +1,10 @@
+{
+	"author": "LaunchYay",
+	"email": "",
+	"website": "https://launchyay.com",
+	"version": "1.0.0",
+	"releaseDate": "2026-12-30",
+	"license": "MIT",
+	"compatible": "3.19,3.20,3.21,3.22",
+	"notes": ""
+}
