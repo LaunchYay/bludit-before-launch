@@ -1,0 +1,28 @@
+name: try
+on: [push, workflow_dispatch]
+jobs:
+  bludit:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {bludit: 3.22.0, php: '8.4', shot: '1'}
+          - {bludit: 3.22.0, php: '7.4', shot: ''}
+          - {bludit: 3.21.1, php: '8.3', shot: ''}
+          - {bludit: 3.20.0, php: '8.2', shot: ''}
+          - {bludit: 3.19.0, php: '8.1', shot: ''}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with: {php-version: '${{ matrix.php }}', extensions: 'mbstring, gd, dom, json, intl'}
+      - run: git clone -q --depth 1 -b ${{ matrix.bludit }} https://github.com/bludit/bludit.git ../bludit
+      - if: matrix.shot
+        run: pip install -q playwright && playwright install --with-deps chromium
+      - run: python3 tests/smoke.py ../bludit
+        env: {SHOT: '${{ matrix.shot }}'}
+      - if: matrix.shot
+        run: zip -qr shots/before-you-launch.zip before-you-launch
+      - if: matrix.shot
+        uses: actions/upload-artifact@v4
+        with: {name: shots, path: shots}
