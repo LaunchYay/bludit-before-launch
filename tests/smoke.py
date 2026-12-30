@@ -50,7 +50,14 @@ def shot():
         for name, w, h in (('list', 1200, 900), ('phone', 390, 844)):
             c = b.new_context(viewport={'width': w, 'height': h}); t = c.new_page()
             t.set_extra_http_headers({'Cookie': '; '.join(f'{x.name}={x.value}' for x in jar)})
-            t.route('**/harbour.org/**', lambda r: r.continue_(url=r.request.url.replace('https://harbour.org', B)))
+            def answer(r):
+                u = r.request.url
+                if u.startswith(B): return r.continue_()
+                if not u.startswith('https://harbour.org/'): return r.abort()
+                try:
+                    x = web.open(u.replace('https://harbour.org', B), timeout=10); r.fulfill(status=200, body=x.read(), content_type=x.headers.get('Content-Type'), headers={'Access-Control-Allow-Origin': '*'})
+                except OSError: r.abort()
+            t.route('**/*', answer)
             t.goto(B + '/admin/plugin/pluginBeforeYouLaunch'); t.wait_for_timeout(800)
             t.screenshot(path=f'shots/{name}.png'); t.screenshot(path=f'shots/{name}-whole.png', full_page=True)
         b.close()
