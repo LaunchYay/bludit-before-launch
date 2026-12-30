@@ -47,8 +47,8 @@ class pluginBeforeYouLaunch extends Plugin
 		$html .= '<p id="byl-count">' . ($count['mend'] ? '<b>' . $count['mend'] . ' to mend</b> before visitors come' : '<b>Nothing to mend</b>') . ', ' . $count['look'] . ' to look at yourself, ' . $count['fine'] . ' fine.</p>';
 		$html .= '<table class="table" id="byl"><tbody>';
 		foreach ($found as $row) {
-			$html .= '<tr class="byl-' . $row['level'] . '"><td style="width:5em"><span class="badge ' . $style[$row['level']][0] . '">' . $style[$row['level']][1] . '</span></td>';
-			$html .= '<td><b>' . $this->e($row['check']) . '</b>: ' . $this->e($row['found']);
+			$html .= '<tr class="byl-' . $row['level'] . '"><td class="align-top" style="width:5em"><span class="badge ' . $style[$row['level']][0] . '">' . $style[$row['level']][1] . '</span></td>';
+			$html .= '<td class="align-top" style="overflow-wrap:anywhere"><b>' . $this->e($row['check']) . '</b>: ' . $this->e($row['found']);
 			if ($row['mend']) {
 				$html .= ' <span class="text-muted">' . $row['mend'] . '</span>';
 			}
