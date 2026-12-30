@@ -36,7 +36,7 @@ It doesn't open links to other sites and doesn't read the files of your theme. A
 
 ## Tried on
 
-Bludit 3.19, 3.20, 3.21 and 3.22, with PHP 7.4 to 8.4. `python3 tests/smoke.py FOLDER` fills a fresh Bludit with one mistake of each kind and checks that each one is named, that a mended site has nothing left to mend, and that nothing was written. Nothing of it runs while visitors use your site.
+Bludit 3.19, 3.20, 3.21 and 3.22, with PHP 8.0 to 8.5. `python3 tests/smoke.py FOLDER` fills a fresh Bludit with one mistake of each kind and checks that each one is named, that a mended site has nothing left to mend, and that nothing was written. Nothing of it runs while visitors use your site.
 
 ## Who makes it
 
